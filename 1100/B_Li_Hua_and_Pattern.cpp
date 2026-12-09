@@ -53,35 +53,29 @@ bool adie () {
    vector<vi> v(n, vi(n));
    h (i, 0, n) scan(v[i]);
 
-   ll ans = 0;
+
+   ll cnt = 0;
 
    h (i, 0, n/2) {
       h (j, 0, n) {
-         if (v[i][j] != v[n-i-1][n-j-1]) ++ans ;
+         if (v[i][j] != v[n-i-1][n-j-1]) ++cnt ;
       }
    }
 
-   if (n%2 == 1) {
-      h(j, 0, n/2) {
-         if (v[j] != v[n - j -1]) {
-            ++ans ;
-         }
+   if (n & 1) {
+      h (j, 0, n/2) {
+         if (v[n/2][j] != v[n/2][n-j-1]) ++cnt;
       }
    }
 
-   // cout << ans << nl;
 
-   if (ans > k) return false;
+   if (cnt > k) return false;
 
-      if (n%2 == 1) return true; //odd
-
-      if ((ans-k) % 2 == 1) { //even
-         return false;
-      }
+   if ((n & 1) == 0)
+      return ((k - cnt) & 1) == 0;
 
    return true;
 }
-
 
 
 int main(){
