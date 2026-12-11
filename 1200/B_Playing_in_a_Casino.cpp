@@ -51,19 +51,23 @@ ll adie () {
    cin >> n >> m;
    vector<vi> v(m, vi (n));
 
-   // h (i, 0, n) scan (v[i]);
    h (i, 0, n) {
       h (j, 0, m) {
          cin >> v[j][i];
       }
    }
 
+   h (i, 0, m) {
+      sort(all(v[i]));
+   }
+
    ll ans = 0;
    h (i, 0, m) {
-      h (j, 0, n) {
-         h (k, j+1, n) {
-            ans += abs (v[j][i] - v[k][i]);
-         }
+      ll pre = 0;
+      h (j, 1, n) {
+         ll gap = v[i][j] - v[i][j-1];
+         pre += gap * j;
+         ans += pre;
       }
    }
 
